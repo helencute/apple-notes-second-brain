@@ -1,0 +1,15 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -c \"\nimport os, datetime, json\nf = os.path.expanduser('~/.claude/second-brain-last-reminder.txt')\ntoday = datetime.date.today()\nshould_remind = True\nif os.path.exists(f):\n    try:\n        last = datetime.date.fromisoformat(open(f).read().strip())\n        if (today - last).days < 7:\n            should_remind = False\n    except Exception:\n        pass\nif should_remind:\n    open(f, 'w').write(str(today))\n    print(json.dumps({'systemMessage': '\\ud83d\\udcda Second Brain reminder: it has been over a week since your last wiki update. Say \\u201cupdate second brain\\u201d to start.'}))\n\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}
